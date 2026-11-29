@@ -8,13 +8,42 @@ const LOCAL_DONATIONS_KEY = 'tc_user_donations';
  * Easily swappable for REST / GraphQL backend when Member 3 connects API.
  */
 
+const API_URL = import.meta.env.VITE_AUTH_API_URL || 'http://localhost:5000';
+
 export const getAllCampaigns = async () => {
-  // Simulating async API call
+  try {
+    const res = await fetch(`${API_URL}/api/campaigns`);
+    if (res.ok) {
+      const json = await res.json();
+      if (json.data && json.data.length > 0) {
+        return json.data.map(c => ({
+          ...c,
+          id: c.onChainId || c.id || 1
+        }));
+      }
+    }
+  } catch (err) {
+    // Backend offline, fallback to sample data
+  }
   return [...SAMPLE_CAMPAIGNS];
 };
 
 export const getCampaignById = async (id) => {
   const numericId = parseInt(id, 10);
+  try {
+    const res = await fetch(`${API_URL}/api/campaigns/${numericId}`);
+    if (res.ok) {
+      const json = await res.json();
+      if (json.data) {
+        return {
+          ...json.data,
+          id: json.data.onChainId || json.data.id || numericId
+        };
+      }
+    }
+  } catch (err) {
+    // Fallback
+  }
   const campaign = SAMPLE_CAMPAIGNS.find(c => c.id === numericId);
   return campaign || null;
 };
