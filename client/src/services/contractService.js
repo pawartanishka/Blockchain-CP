@@ -78,8 +78,8 @@ export const executeContractDonation = async (campaignId, amountEth, signer) => 
     const contract = new ethers.Contract(CHARITY_CONTRACT_ADDRESS, CHARITY_CONTRACT_ABI, signer);
     const valueWei = ethers.parseEther(amountEth.toString());
 
-    // Submit transaction to the smart contract
-    const tx = await contract.donateToCampaign(campaignId, {
+    // Submit transaction to the smart contract (calls donate function)
+    const tx = await contract.donate(campaignId, {
       value: valueWei
     });
 
