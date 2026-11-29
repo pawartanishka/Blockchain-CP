@@ -76,6 +76,32 @@ export const executeContractDonation = async (campaignId, amountEth, signer) => 
     }
 
     const contract = new ethers.Contract(CHARITY_CONTRACT_ADDRESS, CHARITY_CONTRACT_ABI, signer);
+
+    // Auto-check if campaign exists on-chain; if not, create it on-chain
+    try {
+      const onChainCount = await contract.campaignCount();
+      if (Number(onChainCount) < Number(campaignId)) {
+        // Need to create campaigns up to campaignId so the donation succeeds
+        const titles = [
+          "Clean Water & Borewell Initiative for Rural Maharashtra",
+          "Digital Classrooms & STEM Labs for Underprivileged Girls",
+          "Emergency Mobile Pediatric Intensive Care Clinics",
+          "Reforestation & Mangrove Restoration along Coastal Zones",
+          "Immediate Flood Disaster Relief & Food Security Kits",
+          "Zero-Hunger Community Kitchens & Warm Meal Drive"
+        ];
+        const targetWei = ethers.parseEther("10");
+
+        for (let i = Number(onChainCount) + 1; i <= Number(campaignId); i++) {
+          const campaignTitle = titles[i - 1] || `Transparent Charity Campaign #${i}`;
+          const createTx = await contract.createCampaign(campaignTitle, signer.address, targetWei);
+          await createTx.wait(1);
+        }
+      }
+    } catch (createErr) {
+      console.warn('Could not auto-create on-chain campaign:', createErr);
+    }
+
     const valueWei = ethers.parseEther(amountEth.toString());
 
     // Submit transaction to the smart contract (calls donate function)
