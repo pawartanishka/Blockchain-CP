@@ -95,8 +95,18 @@ exports.reviewGrant = async (req, res) => {
       return res.status(400).json({ success: false, message: "Status must be Approved or Rejected" });
     }
 
-    let grant = await Grant.findById(req.params.id);
+    let grant = null;
+    try {
+      grant = await Grant.findById(req.params.id);
+    } catch (e) {}
+
     if (!grant) {
+      const seed = SEED_GRANTS.find(s => s._id === req.params.id || String(s.onChainRequestId) === String(req.params.id));
+      if (seed) {
+        seed.status = status;
+        seed.reviewNotes = reviewNotes || "";
+        return res.json({ success: true, message: `Grant ${status.toLowerCase()} successfully`, data: seed });
+      }
       return res.status(404).json({ success: false, message: "Grant request not found" });
     }
 
@@ -117,8 +127,19 @@ exports.markDisbursed = async (req, res) => {
   try {
     const { proofTxHash } = req.body;
 
-    let grant = await Grant.findById(req.params.id);
+    let grant = null;
+    try {
+      grant = await Grant.findById(req.params.id);
+    } catch (e) {}
+
     if (!grant) {
+      const seed = SEED_GRANTS.find(s => s._id === req.params.id || String(s.onChainRequestId) === String(req.params.id));
+      if (seed) {
+        seed.status = "Disbursed";
+        seed.proofTxHash = proofTxHash;
+        seed.disbursedAt = new Date().toISOString();
+        return res.json({ success: true, message: "Grant marked as disbursed", data: seed });
+      }
       return res.status(404).json({ success: false, message: "Grant request not found" });
     }
 

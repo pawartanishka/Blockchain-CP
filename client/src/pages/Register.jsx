@@ -18,7 +18,11 @@ const Register = () => {
     fullName: '',
     email: '',
     password: '',
-    confirmPassword: ''
+    confirmPassword: '',
+    role: 'Donor',
+    organizationName: '',
+    registrationNumber: '',
+    website: ''
   });
 
   const [errors, setErrors] = useState({});
@@ -73,7 +77,13 @@ const Register = () => {
     const result = await register({
       name: formData.fullName,
       email: formData.email,
-      password: formData.password
+      password: formData.password,
+      role: formData.role,
+      ngoDetails: formData.role === 'NGO' ? {
+        organizationName: formData.organizationName || formData.fullName,
+        registrationNumber: formData.registrationNumber,
+        website: formData.website
+      } : undefined
     });
 
     setIsSubmitting(false);
@@ -135,15 +145,38 @@ const Register = () => {
 
         {/* Registration Form */}
         <form onSubmit={handleSubmit} noValidate>
-          {/* Full Name */}
+          {/* Account Role Selector */}
           <div className="form-group">
-            <label className="form-label" htmlFor="fullName">Full Name</label>
+            <label className="form-label">Register As</label>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
+              <button
+                type="button"
+                className={`btn btn-sm ${formData.role === 'Donor' ? 'btn-primary' : 'btn-outline'}`}
+                onClick={() => setFormData(prev => ({ ...prev, role: 'Donor' }))}
+              >
+                Donor
+              </button>
+              <button
+                type="button"
+                className={`btn btn-sm ${formData.role === 'NGO' ? 'btn-primary' : 'btn-outline'}`}
+                onClick={() => setFormData(prev => ({ ...prev, role: 'NGO' }))}
+              >
+                Nonprofit (NGO)
+              </button>
+            </div>
+          </div>
+
+          {/* Full Name / Organization Contact */}
+          <div className="form-group">
+            <label className="form-label" htmlFor="fullName">
+              {formData.role === 'NGO' ? 'NGO Representative Name' : 'Full Name'}
+            </label>
             <input
               id="fullName"
               name="fullName"
               type="text"
               className={`form-input ${errors.fullName ? 'error' : ''}`}
-              placeholder="Eleanor Vance"
+              placeholder={formData.role === 'NGO' ? 'Representative Full Name' : 'Eleanor Vance'}
               value={formData.fullName}
               onChange={handleChange}
             />
@@ -154,6 +187,36 @@ const Register = () => {
               </div>
             )}
           </div>
+
+          {/* NGO Specific Fields */}
+          {formData.role === 'NGO' && (
+            <>
+              <div className="form-group">
+                <label className="form-label" htmlFor="organizationName">Official Organization Name</label>
+                <input
+                  id="organizationName"
+                  name="organizationName"
+                  type="text"
+                  className="form-input"
+                  placeholder="e.g. Hope Horizon Global Foundation"
+                  value={formData.organizationName}
+                  onChange={handleChange}
+                />
+              </div>
+              <div className="form-group">
+                <label className="form-label" htmlFor="registrationNumber">NGO Registration / Tax ID</label>
+                <input
+                  id="registrationNumber"
+                  name="registrationNumber"
+                  type="text"
+                  className="form-input"
+                  placeholder="e.g. NGO-REG-2024-8841"
+                  value={formData.registrationNumber}
+                  onChange={handleChange}
+                />
+              </div>
+            </>
+          )}
 
           {/* Email */}
           <div className="form-group">

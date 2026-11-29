@@ -81,6 +81,7 @@ export const executeContractDonation = async (campaignId, amountEth, signer) => 
     try {
       const onChainCount = await contract.campaignCount();
       if (Number(onChainCount) < Number(campaignId)) {
+        const signerAddress = await signer.getAddress();
         // Need to create campaigns up to campaignId so the donation succeeds
         const titles = [
           "Clean Water & Borewell Initiative for Rural Maharashtra",
@@ -94,7 +95,7 @@ export const executeContractDonation = async (campaignId, amountEth, signer) => 
 
         for (let i = Number(onChainCount) + 1; i <= Number(campaignId); i++) {
           const campaignTitle = titles[i - 1] || `Transparent Charity Campaign #${i}`;
-          const createTx = await contract.createCampaign(campaignTitle, signer.address, targetWei);
+          const createTx = await contract.createCampaign(campaignTitle, signerAddress, targetWei);
           await createTx.wait(1);
         }
       }
@@ -132,3 +133,67 @@ export const executeContractDonation = async (campaignId, amountEth, signer) => 
     };
   }
 };
+
+/**
+ * Approve a grant request on-chain (Admin only)
+ */
+export const executeApproveGrant = async (requestId, signer) => {
+  if (!isContractConfigured()) {
+    return { success: false, error: 'Smart contract not configured' };
+  }
+  try {
+    const contract = new ethers.Contract(CHARITY_CONTRACT_ADDRESS, CHARITY_CONTRACT_ABI, signer);
+    const tx = await contract.approveGrant(requestId);
+    const receipt = await tx.wait(1);
+    return { success: true, txHash: tx.hash, receipt };
+  } catch (error) {
+    console.error('Approve grant error:', error);
+    return {
+      success: false,
+      error: error.reason || error.message || 'Transaction rejected'
+    };
+  }
+};
+
+/**
+ * Disburse an approved grant request on-chain to beneficiary (Admin only)
+ */
+export const executeDisburseGrant = async (requestId, signer) => {
+  if (!isContractConfigured()) {
+    return { success: false, error: 'Smart contract not configured' };
+  }
+  try {
+    const contract = new ethers.Contract(CHARITY_CONTRACT_ADDRESS, CHARITY_CONTRACT_ABI, signer);
+    const tx = await contract.disburseGrant(requestId);
+    const receipt = await tx.wait(1);
+    return { success: true, txHash: tx.hash, receipt };
+  } catch (error) {
+    console.error('Disburse grant error:', error);
+    return {
+      success: false,
+      error: error.reason || error.message || 'Disbursement transaction failed'
+    };
+  }
+};
+
+/**
+ * Reject a grant request on-chain (Admin only)
+ */
+export const executeRejectGrant = async (requestId, signer) => {
+  if (!isContractConfigured()) {
+    return { success: false, error: 'Smart contract not configured' };
+  }
+  try {
+    const contract = new ethers.Contract(CHARITY_CONTRACT_ADDRESS, CHARITY_CONTRACT_ABI, signer);
+    const tx = await contract.rejectGrant(requestId);
+    const receipt = await tx.wait(1);
+    return { success: true, txHash: tx.hash, receipt };
+  } catch (error) {
+    console.error('Reject grant error:', error);
+    return {
+      success: false,
+      error: error.reason || error.message || 'Rejection transaction failed'
+    };
+  }
+};
+

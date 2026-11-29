@@ -16,6 +16,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import About from './pages/About';
 import Transparency from './pages/Transparency';
+import AdminDashboard from './pages/AdminDashboard';
 
 // Styles
 import './styles/index.css';
@@ -63,6 +64,7 @@ function App() {
                 <Route path="/register" element={<Register />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/transparency" element={<Transparency />} />
+                <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </main>

@@ -64,6 +64,11 @@ const Navbar = () => {
                 Transparency
               </NavLink>
             </li>
+            <li>
+              <NavLink to="/admin" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+                Admin
+              </NavLink>
+            </li>
           </ul>
         </nav>
 
