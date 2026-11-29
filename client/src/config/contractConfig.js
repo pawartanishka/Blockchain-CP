@@ -18,7 +18,7 @@ export const SEPOLIA_NETWORK_PARAMS = {
   blockExplorerUrls: ['https://sepolia.etherscan.io'],
 };
 
-export const CHARITY_CONTRACT_ADDRESS = import.meta.env.VITE_CONTRACT_ADDRESS || '';
+export const CHARITY_CONTRACT_ADDRESS = import.meta.env.VITE_CONTRACT_ADDRESS || '0x9A1744F1b7109f42E802e4D764aaD6B11019AA2a';
 
 export const isContractConfigured = () => {
   return Boolean(
