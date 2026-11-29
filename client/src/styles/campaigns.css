@@ -1,0 +1,91 @@
+/* Campaigns Page Styles */
+
+.campaigns-header-section {
+  padding: 3.5rem 0 2.5rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.filter-bar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.search-input-wrapper {
+  position: relative;
+  flex: 1 1 320px;
+  max-width: 480px;
+}
+
+.search-input-wrapper .search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--navy-400);
+}
+
+.search-input-wrapper input {
+  padding-left: 2.75rem;
+  height: 46px;
+}
+
+.category-pill-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.category-pill {
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--navy-200);
+  background-color: #ffffff;
+  color: var(--navy-700);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.category-pill:hover {
+  border-color: var(--primary-600);
+  background-color: var(--primary-50);
+  color: var(--primary-800);
+}
+
+.category-pill.active {
+  background-color: var(--primary-700);
+  color: #ffffff;
+  border-color: var(--primary-700);
+  box-shadow: 0 2px 6px rgba(21, 128, 61, 0.25);
+}
+
+.campaigns-listing-section {
+  padding: 3.5rem 0 5rem;
+  background-color: var(--bg-subtle);
+}
+
+.results-count-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+  font-size: 0.9rem;
+  color: var(--navy-600);
+}
+
+.empty-state-card {
+  background-color: #ffffff;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  padding: 4rem 2rem;
+  text-align: center;
+  max-width: 500px;
+  margin: 2rem auto;
+}
