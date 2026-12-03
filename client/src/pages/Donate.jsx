@@ -104,20 +104,6 @@ const Donate = () => {
     }
   };
 
-  const handlePrototypeSimulation = () => {
-    const demoTx = `0x${Array.from({length: 64}, () => Math.floor(Math.random()*16).toString(16)).join('')}`;
-    saveDonationRecord({
-      campaignId: currentCampaign.id,
-      campaignTitle: currentCampaign.title,
-      amountEth: amount,
-      walletAddress: account || '0xDemoDonor...Address',
-      txHash: demoTx,
-      network: 'Sepolia (Simulated)'
-    });
-    setTxHash(demoTx);
-    setStatus('success');
-  };
-
   return (
     <div style={{ padding: '3.5rem 0 5rem', backgroundColor: 'var(--bg-subtle)' }}>
       <div className="container" style={{ maxWidth: '800px' }}>
@@ -320,14 +306,6 @@ const Donate = () => {
                 <strong>Smart Contract Address Awaiting Deployment</strong>
               </div>
               <p style={{ fontSize: '0.85rem', margin: '0.4rem 0' }}>{errorMessage}</p>
-              <button 
-                type="button" 
-                onClick={handlePrototypeSimulation} 
-                className="btn btn-outline btn-sm"
-                style={{ borderColor: '#d97706', color: '#92400e', marginTop: '0.5rem' }}
-              >
-                Record Local Test Donation (Academic Demonstration)
-              </button>
             </div>
           )}
 

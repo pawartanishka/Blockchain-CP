@@ -16,7 +16,7 @@ import '../styles/navbar.css';
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { currentUser, logout, isDemoUser } = useAuth();
+  const { currentUser, logout } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -88,7 +88,7 @@ const Navbar = () => {
               <Link 
                 to="/dashboard" 
                 className="btn btn-outline btn-sm"
-                title={isDemoUser ? "Demo Evaluator Session" : currentUser.name}
+                title={currentUser.name}
               >
                 <LayoutDashboard size={15} />
                 <span>Dashboard</span>

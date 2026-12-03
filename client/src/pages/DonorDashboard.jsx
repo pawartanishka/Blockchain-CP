@@ -33,7 +33,7 @@ const DonorDashboard = () => {
   const initialTab = searchParams.get('tab') || 'overview';
   const [activeTab, setActiveTab] = useState(initialTab);
 
-  const { currentUser, isDemoUser } = useAuth();
+  const { currentUser } = useAuth();
   const { account, balance, isSepolia, refreshBalance, switchNetwork } = useWallet();
 
   const [donations, setDonations] = useState([]);
@@ -87,17 +87,6 @@ const DonorDashboard = () => {
 
       {/* Main Content View */}
       <main className="dashboard-main">
-        {/* Academic Demo Notice if in demo mode */}
-        {isDemoUser && (
-          <div className="info-notice warning" style={{ marginBottom: '1.5rem' }}>
-            <Info size={18} color="#b45309" style={{ flexShrink: 0 }} />
-            <div>
-              <strong>Academic Reviewer Mode:</strong> You are viewing the donor dashboard in local evaluation mode. 
-              Transactions below represent mock & recorded local pledges on Sepolia. Connect MetaMask to interact directly with the blockchain.
-            </div>
-          </div>
-        )}
-
         {/* Dashboard Header Bar */}
         <div className="dashboard-header">
           <div className="dashboard-title-area">

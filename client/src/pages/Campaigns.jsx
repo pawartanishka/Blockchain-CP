@@ -125,16 +125,6 @@ const Campaigns = () => {
       {/* Campaigns Header & Filters */}
       <section className="campaigns-header-section">
         <div className="container">
-          {/* Identified sample data banner per requirements */}
-          <div className="info-notice">
-            <Info size={20} color="var(--primary-700)" style={{ flexShrink: 0 }} />
-            <div>
-              <strong>Demonstration Dataset Notice:</strong> The campaigns displayed below are realistic sample 
-              campaigns curated for Member 1 frontend and MetaMask testing. When Member 3 integrates the backend database 
-              and Member 2 deploys smart contract events, this page will dynamically query on-chain campaigns.
-            </div>
-          </div>
-
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
             <div style={{ maxWidth: '720px' }}>
               <span className="section-tag">Decentralized Initiatives</span>

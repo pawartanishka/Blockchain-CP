@@ -13,7 +13,7 @@ import {
 import '../styles/auth.css';
 
 const Login = () => {
-  const { login, enterDemoMode, backendConfigured } = useAuth();
+  const { login, backendConfigured } = useAuth();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState('');
@@ -63,11 +63,6 @@ const Login = () => {
         message: result.error || 'Invalid credentials.'
       });
     }
-  };
-
-  const handleDemoAccess = () => {
-    enterDemoMode('evaluator.donor@university.edu', 'Prof. Academic Evaluator');
-    navigate('/dashboard');
   };
 
   return (
@@ -161,24 +156,6 @@ const Login = () => {
             <ArrowRight size={16} />
           </button>
         </form>
-
-        {/* Academic Demo Evaluator Shortcut */}
-        <div className="demo-evaluator-box">
-          <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#92400e', marginBottom: '0.25rem' }}>
-            Academic Project Reviewer Mode
-          </div>
-          <p style={{ fontSize: '0.78rem', color: '#78350f', margin: '0 0 0.6rem 0' }}>
-            Explore the Donor Dashboard and donation history in local evaluation mode without connecting a backend database.
-          </p>
-          <button
-            type="button"
-            onClick={handleDemoAccess}
-            className="btn btn-outline btn-sm"
-            style={{ width: '100%', borderColor: '#f59e0b', color: '#92400e', backgroundColor: '#ffffff' }}
-          >
-            <span>Enter as Demo Evaluator</span>
-          </button>
-        </div>
 
         {/* Footer Navigation */}
         <div className="auth-footer">

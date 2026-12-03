@@ -22,7 +22,7 @@ const NAV_ITEMS = [
 ];
 
 const Sidebar = ({ activeTab, onSelectTab }) => {
-  const { currentUser, logout, isDemoUser } = useAuth();
+  const { currentUser, logout } = useAuth();
   const { account, balance, isSepolia } = useWallet();
 
   return (
@@ -70,8 +70,8 @@ const Sidebar = ({ activeTab, onSelectTab }) => {
           <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--navy-900)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {currentUser?.name || 'Guest Donor'}
           </div>
-          <div style={{ fontSize: '0.75rem', color: isDemoUser ? '#b45309' : 'var(--navy-500)', fontWeight: isDemoUser ? 600 : 400 }}>
-            {isDemoUser ? 'Demo Evaluator' : (currentUser?.email || 'Connected Donor')}
+          <div style={{ fontSize: '0.75rem', color: 'var(--navy-500)', fontWeight: 400 }}>
+            {currentUser?.email || 'Connected Donor'}
           </div>
         </div>
       </div>

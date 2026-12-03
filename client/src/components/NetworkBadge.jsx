@@ -18,7 +18,9 @@ const NetworkBadge = () => {
           fontWeight: 600,
           backgroundColor: 'var(--navy-100)',
           color: 'var(--navy-600)',
-          border: '1px solid var(--navy-200)'
+          border: '1px solid var(--navy-200)',
+          whiteSpace: 'nowrap',
+          flexShrink: 0
         }}
         title="Target Network: Sepolia Testnet"
       >
@@ -47,7 +49,9 @@ const NetworkBadge = () => {
           padding: '0.25rem 0.65rem',
           fontSize: '0.75rem',
           fontWeight: 600,
-          cursor: 'pointer'
+          cursor: 'pointer',
+          whiteSpace: 'nowrap',
+          flexShrink: 0
         }}
         title={`Connected to Chain ID ${chainId}. Click to switch to Sepolia.`}
       >
@@ -69,7 +73,9 @@ const NetworkBadge = () => {
         fontWeight: 600,
         backgroundColor: 'var(--primary-100)',
         color: 'var(--primary-800)',
-        border: '1px solid var(--primary-200)'
+        border: '1px solid var(--primary-200)',
+        whiteSpace: 'nowrap',
+        flexShrink: 0
       }}
       title="Connected to Ethereum Sepolia Testnet"
     >
@@ -82,7 +88,7 @@ const NetworkBadge = () => {
           boxShadow: '0 0 0 2px rgba(34, 197, 94, 0.3)'
         }}
       />
-      <span>Sepolia Testnet</span>
+      <span>Sepolia</span>
     </div>
   );
 };

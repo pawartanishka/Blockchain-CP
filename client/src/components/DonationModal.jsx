@@ -95,28 +95,6 @@ const DonationModal = ({ isOpen, onClose, campaign, onDonationSuccess }) => {
     }
   };
 
-  /**
-   * Prototype evaluation helper:
-   * Enables academic review of the completed receipt and dashboard flow
-   * without fabricating fake blockchain transactions.
-   */
-  const handlePrototypeSimulation = () => {
-    const demoTx = `0x${Array.from({length: 64}, () => Math.floor(Math.random()*16).toString(16)).join('')}`;
-    saveDonationRecord({
-      campaignId: campaign.id,
-      campaignTitle: campaign.title,
-      amountEth: amount,
-      walletAddress: account || '0xDemoWallet...User',
-      txHash: demoTx,
-      network: 'Sepolia (Simulated)'
-    });
-    setTxHash(demoTx);
-    setStatus('success');
-    if (onDonationSuccess) {
-      onDonationSuccess({ txHash: demoTx });
-    }
-  };
-
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
@@ -257,18 +235,7 @@ const DonationModal = ({ isOpen, onClose, campaign, onDonationSuccess }) => {
                 <div><strong>Architecture Configuration:</strong></div>
                 <div>• Network: Ethereum Sepolia (Chain ID 11155111)</div>
                 <div>• Config File: <code>client/src/config/contractConfig.js</code></div>
-                <div>• Contract ABI: Loaded & ready for method <code>donateToCampaign(uint256)</code></div>
-              </div>
-
-              <div style={{ marginTop: '0.75rem', width: '100%' }}>
-                <button
-                  type="button"
-                  onClick={handlePrototypeSimulation}
-                  className="btn btn-outline btn-sm"
-                  style={{ width: '100%', fontSize: '0.78rem', borderColor: '#d97706', color: '#92400e' }}
-                >
-                  Record Local Test Donation (Academic Demonstration Only)
-                </button>
+                <div>• Contract ABI: Loaded & ready for method <code>donate(uint256)</code></div>
               </div>
             </div>
           )}

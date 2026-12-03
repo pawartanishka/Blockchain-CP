@@ -11,7 +11,7 @@ import {
 import '../styles/auth.css';
 
 const Register = () => {
-  const { register, enterDemoMode } = useAuth();
+  const { register } = useAuth();
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -101,14 +101,6 @@ const Register = () => {
         message: result.error || 'Registration failed.'
       });
     }
-  };
-
-  const handleDemoAccess = () => {
-    enterDemoMode(
-      formData.email || 'new.donor@example.org', 
-      formData.fullName || 'Registered Donor'
-    );
-    navigate('/dashboard');
   };
 
   return (
@@ -289,24 +281,6 @@ const Register = () => {
             <ArrowRight size={16} />
           </button>
         </form>
-
-        {/* Academic Prototype Evaluator Button */}
-        <div className="demo-evaluator-box">
-          <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#92400e', marginBottom: '0.25rem' }}>
-            Academic Project Reviewer Shortcut
-          </div>
-          <p style={{ fontSize: '0.78rem', color: '#78350f', margin: '0 0 0.6rem 0' }}>
-            Test the dashboard and donation workflow directly using a local evaluator session.
-          </p>
-          <button
-            type="button"
-            onClick={handleDemoAccess}
-            className="btn btn-outline btn-sm"
-            style={{ width: '100%', borderColor: '#f59e0b', color: '#92400e', backgroundColor: '#ffffff' }}
-          >
-            <span>Proceed with Local Session</span>
-          </button>
-        </div>
 
         {/* Footer */}
         <div className="auth-footer">

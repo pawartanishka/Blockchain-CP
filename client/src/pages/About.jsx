@@ -78,37 +78,67 @@ const About = () => {
             </div>
 
             {/* Member 2 */}
-            <div className="card" style={{ padding: '2rem' }}>
+            <div className="card" style={{ padding: '2rem', border: '2px solid var(--primary-500)', boxShadow: 'var(--shadow-lg)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-                <span className="badge badge-slate" style={{ fontSize: '0.8rem' }}>Smart Contract Layer</span>
-                <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--navy-500)' }}>Member 2</span>
+                <span className="badge badge-green" style={{ fontSize: '0.8rem' }}>Deployed & Verified</span>
+                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--primary-700)' }}>100% Completed</span>
               </div>
               <h3 style={{ fontSize: '1.35rem', color: 'var(--navy-900)', marginBottom: '0.5rem' }}>
                 Member 2 — Smart Contracts
               </h3>
               <p style={{ fontSize: '0.92rem', color: 'var(--navy-600)', marginBottom: '1.25rem', lineHeight: 1.55 }}>
-                Solidity contracts deployed on Sepolia Testnet for escrow holding, campaign state registration, milestone verifications, and autonomous grant disbursement.
+                Solidity 0.8.20 smart contract (<code>CharityDonation.sol</code>) deployed on Sepolia Testnet for escrow holding, campaign registration, milestone approvals, and re-entrancy-safe grant disbursement.
               </p>
-              <div style={{ padding: '0.75rem', backgroundColor: 'var(--navy-50)', borderRadius: 'var(--radius-md)', fontSize: '0.82rem', color: 'var(--navy-700)' }}>
-                Integration point prepared in <code>client/src/config/contractConfig.js</code>.
-              </div>
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.88rem', color: 'var(--navy-700)' }}>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <CheckCircle2 size={16} color="var(--primary-600)" />
+                  <span>Solidity 0.8.20 + Sepolia Testnet</span>
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <CheckCircle2 size={16} color="var(--primary-600)" />
+                  <span>Admin-Only Grant Approval & Re-entrancy Guard</span>
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <CheckCircle2 size={16} color="var(--primary-600)" />
+                  <span>Contract: <code style={{ fontSize: '0.78rem' }}>0x9A17...9AA2a</code></span>
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <CheckCircle2 size={16} color="var(--primary-600)" />
+                  <span>Verified on Sourcify & Sepolia Etherscan</span>
+                </li>
+              </ul>
             </div>
 
             {/* Member 3 */}
-            <div className="card" style={{ padding: '2rem' }}>
+            <div className="card" style={{ padding: '2rem', border: '2px solid var(--primary-500)', boxShadow: 'var(--shadow-lg)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-                <span className="badge badge-slate" style={{ fontSize: '0.8rem' }}>Backend Layer</span>
-                <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--navy-500)' }}>Member 3</span>
+                <span className="badge badge-green" style={{ fontSize: '0.8rem' }}>Active Backend</span>
+                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--primary-700)' }}>100% Completed</span>
               </div>
               <h3 style={{ fontSize: '1.35rem', color: 'var(--navy-900)', marginBottom: '0.5rem' }}>
-                Member 3 — Backend API
+                Member 3 — Backend & Database
               </h3>
               <p style={{ fontSize: '0.92rem', color: 'var(--navy-600)', marginBottom: '1.25rem', lineHeight: 1.55 }}>
-                Database persistence, user JWT authentication, NGO KYC document processing, and event indexing server.
+                Node.js + Express REST API with MongoDB persistence, bcryptjs password hashing, JWT role-based authentication (Donor, NGO, Admin), off-chain beneficiary privacy, and live Transparency metrics.
               </p>
-              <div style={{ padding: '0.75rem', backgroundColor: 'var(--navy-50)', borderRadius: 'var(--radius-md)', fontSize: '0.82rem', color: 'var(--navy-700)' }}>
-                Integration point prepared in <code>client/src/services/authService.js</code>.
-              </div>
+              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.88rem', color: 'var(--navy-700)' }}>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <CheckCircle2 size={16} color="var(--primary-600)" />
+                  <span>Node.js + Express + MongoDB (Mongoose)</span>
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <CheckCircle2 size={16} color="var(--primary-600)" />
+                  <span>JWT Auth & Bcrypt Password Hashing</span>
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <CheckCircle2 size={16} color="var(--primary-600)" />
+                  <span>Off-Chain Private Beneficiary Records</span>
+                </li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <CheckCircle2 size={16} color="var(--primary-600)" />
+                  <span>Admin & Public Transparency APIs</span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>

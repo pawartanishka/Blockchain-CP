@@ -7,19 +7,16 @@ export const AuthProvider = ({ children }) => {
   const [currentUser, setCurrentUser] = useState(null);
   const [authToken, setAuthToken] = useState(null);
   const [backendConfigured, setBackendConfigured] = useState(isBackendAuthConfigured());
-  const [isDemoUser, setIsDemoUser] = useState(false);
 
   useEffect(() => {
-    // Check if there is an active local session or demo session
+    // Check if there is an active local session
     const storedToken = localStorage.getItem('tc_auth_token');
     const storedUser = localStorage.getItem('tc_auth_user');
-    const storedDemo = localStorage.getItem('tc_demo_mode') === 'true';
 
     if (storedToken && storedUser) {
       try {
         setCurrentUser(JSON.parse(storedUser));
         setAuthToken(storedToken);
-        setIsDemoUser(storedDemo);
       } catch (e) {
         localStorage.removeItem('tc_auth_token');
         localStorage.removeItem('tc_auth_user');
@@ -32,10 +29,8 @@ export const AuthProvider = ({ children }) => {
     if (result.success) {
       setCurrentUser(result.user);
       setAuthToken(result.token);
-      setIsDemoUser(false);
       localStorage.setItem('tc_auth_token', result.token);
       localStorage.setItem('tc_auth_user', JSON.stringify(result.user));
-      localStorage.removeItem('tc_demo_mode');
     }
     return result;
   };
@@ -45,41 +40,17 @@ export const AuthProvider = ({ children }) => {
     if (result.success) {
       setCurrentUser(result.user);
       setAuthToken(result.token);
-      setIsDemoUser(false);
       localStorage.setItem('tc_auth_token', result.token);
       localStorage.setItem('tc_auth_user', JSON.stringify(result.user));
-      localStorage.removeItem('tc_demo_mode');
     }
     return result;
-  };
-
-  /**
-   * Prototype / Evaluator access mode:
-   * Explicitly allows testing dashboard views while honestly noting
-   * that it's a simulated frontend session without an active backend.
-   */
-  const enterDemoMode = (demoEmail = 'donor.evaluator@example.edu', name = 'Dr. Academic Reviewer') => {
-    const demoUserData = {
-      name,
-      email: demoEmail,
-      role: 'Donor',
-      isDemo: true
-    };
-    setCurrentUser(demoUserData);
-    setAuthToken('demo-evaluator-token');
-    setIsDemoUser(true);
-    localStorage.setItem('tc_auth_token', 'demo-evaluator-token');
-    localStorage.setItem('tc_auth_user', JSON.stringify(demoUserData));
-    localStorage.setItem('tc_demo_mode', 'true');
   };
 
   const logout = () => {
     setCurrentUser(null);
     setAuthToken(null);
-    setIsDemoUser(false);
     localStorage.removeItem('tc_auth_token');
     localStorage.removeItem('tc_auth_user');
-    localStorage.removeItem('tc_demo_mode');
   };
 
   return (
@@ -88,11 +59,9 @@ export const AuthProvider = ({ children }) => {
         currentUser,
         authToken,
         backendConfigured,
-        isDemoUser,
         login,
         register,
         logout,
-        enterDemoMode,
         getAuthStatus
       }}
     >

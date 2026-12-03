@@ -86,6 +86,20 @@ exports.loginUser = async (req, res) => {
   }
 };
 
+// @route   GET /api/auth/me
+// @desc    Get current logged in user profile
+exports.getMe = async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id).select("-password");
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found." });
+    }
+    res.json({ success: true, user });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
 // @route   GET /api/auth/ngos
 // @desc    Get all registered NGOs (for Admin dashboard)
 exports.getNgos = async (req, res) => {
