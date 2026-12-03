@@ -22,8 +22,11 @@ import {
 } from 'lucide-react';
 import '../styles/home.css';
 
+const API_BASE = import.meta.env.VITE_AUTH_API_URL || 'http://localhost:5000';
+
 const Home = () => {
   const [featuredCampaigns, setFeaturedCampaigns] = useState([]);
+  const [partnerNgos, setPartnerNgos] = useState([]);
   const [selectedCampaign, setSelectedCampaign] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
   const { account, connect } = useWallet();
@@ -32,6 +35,14 @@ const Home = () => {
 
   useEffect(() => {
     getFeaturedCampaigns().then(setFeaturedCampaigns);
+    fetch(`${API_BASE}/api/auth/ngos`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (json?.success && Array.isArray(json.data)) {
+          setPartnerNgos(json.data);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   const handleOpenDonate = (campaign) => {
@@ -365,7 +376,68 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 6. TRANSPARENCY & ACCOUNTABILITY BANNER */}
+      {/* 6. PARTNER NGOs DIRECTORY */}
+      {partnerNgos.length > 0 && (
+        <section style={{ padding: '4.5rem 0', backgroundColor: '#ffffff', borderTop: '1px solid var(--border-light)' }}>
+          <div className="container">
+            <div className="section-header">
+              <span className="section-tag">Registered Organizations</span>
+              <h2 className="section-title">Partner NGOs on the Platform</h2>
+              <p className="section-subtitle">
+                Registered non-governmental organizations executing milestone-escrowed programs across India.
+              </p>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem' }}>
+              {partnerNgos.map((ngo) => (
+                <div
+                  key={ngo._id || ngo.email}
+                  className="card"
+                  style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}
+                >
+                  <div style={{ position: 'relative', height: '150px', overflow: 'hidden', backgroundColor: 'var(--navy-100)' }}>
+                    <img
+                      src={ngo.ngoDetails?.image || 'https://images.unsplash.com/photo-1538300342682-cf57afb97285?auto=format&fit=crop&w=800&q=80'}
+                      alt={ngo.name}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                    <span
+                      className={`badge ${ngo.ngoDetails?.isVerified !== false ? 'badge-green' : 'badge-warning'}`}
+                      style={{ position: 'absolute', top: '0.75rem', right: '0.75rem', fontSize: '0.72rem' }}
+                    >
+                      {ngo.ngoDetails?.isVerified !== false ? 'Verified NGO' : 'Pending Verification'}
+                    </span>
+                  </div>
+                  <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.45rem', flex: 1 }}>
+                    <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--primary-700)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                      {ngo.ngoDetails?.sector || 'Social Impact'}
+                    </span>
+                    <h3 style={{ fontSize: '1.05rem', color: 'var(--navy-900)', margin: 0 }}>
+                      {ngo.ngoDetails?.organizationName || ngo.name}
+                    </h3>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--navy-500)', fontFamily: 'var(--font-mono)' }}>
+                      Reg: {ngo.ngoDetails?.registrationNumber || 'NGO-REG'}
+                    </div>
+                    {ngo.ngoDetails?.website && (
+                      <a
+                        href={ngo.ngoDetails.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ marginTop: 'auto', paddingTop: '0.5rem', fontSize: '0.82rem', fontWeight: 600, color: 'var(--primary-700)', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
+                      >
+                        <span>Visit Organization</span>
+                        <ExternalLink size={12} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 7. TRANSPARENCY & ACCOUNTABILITY BANNER */}
       <section className="transparency-banner-section">
         <div className="container">
           <div className="transparency-card">

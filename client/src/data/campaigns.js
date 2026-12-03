@@ -13,7 +13,7 @@ export const SAMPLE_CAMPAIGNS = [
     ngoVerified: true,
     ngoAddress: "0x71C...498B",
     beneficiaryRegion: "Vidarbha, India",
-    image: "https://images.unsplash.com/photo-1541252260730-0412e8e2108e?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1538300342682-cf57afb97285?auto=format&fit=crop&w=1200&q=80",
     description: "Constructing solar-powered clean water filtration plants and deep borewells across 12 drought-affected villages to eliminate waterborne illness.",
     fullDescription: "Over 8,500 villagers in remote parts of rural Maharashtra travel more than 4 kilometers daily to access untreated well water. This campaign directly funds the installation of solar-powered purification wells, pipeline networks, and sustainable community maintenance workshops. With blockchain-enabled smart disbursement, funds are released only when geo-tagged milestones (drilling, filtration installation, and water quality testing) are verified on-chain.",
     targetAmountEth: 8.5,

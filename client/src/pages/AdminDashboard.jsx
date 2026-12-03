@@ -416,8 +416,17 @@ const AdminDashboard = () => {
                   {ngos.map((ngo) => (
                     <tr key={ngo._id || ngo.email}>
                       <td>
-                        <div style={{ fontWeight: 600, color: 'var(--navy-900)' }}>{ngo.name}</div>
-                        <div style={{ fontSize: '0.78rem', color: 'var(--navy-500)' }}>{ngo.email}</div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                          <img
+                            src={ngo.ngoDetails?.image || 'https://images.unsplash.com/photo-1538300342682-cf57afb97285?auto=format&fit=crop&w=200&q=80'}
+                            alt={ngo.name}
+                            style={{ width: '42px', height: '42px', borderRadius: 'var(--radius-md)', objectFit: 'cover', flexShrink: 0, border: '1px solid var(--border-light)' }}
+                          />
+                          <div>
+                            <div style={{ fontWeight: 600, color: 'var(--navy-900)' }}>{ngo.name}</div>
+                            <div style={{ fontSize: '0.78rem', color: 'var(--navy-500)' }}>{ngo.email}</div>
+                          </div>
+                        </div>
                       </td>
                       <td>
                         <span style={{ fontSize: '0.85rem', fontFamily: 'var(--font-mono)' }}>
@@ -440,10 +449,16 @@ const AdminDashboard = () => {
                         )}
                       </td>
                       <td>
-                        <span className="badge badge-green">
-                          <CheckCircle2 size={12} />
-                          <span>Verified Partner</span>
-                        </span>
+                        {ngo.ngoDetails?.isVerified !== false ? (
+                          <span className="badge badge-green">
+                            <CheckCircle2 size={12} />
+                            <span>Verified Partner</span>
+                          </span>
+                        ) : (
+                          <span className="badge badge-warning">
+                            <span>Pending Verification</span>
+                          </span>
+                        )}
                       </td>
                     </tr>
                   ))}

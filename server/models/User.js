@@ -35,6 +35,8 @@ const UserSchema = new mongoose.Schema(
       organizationName: String,
       registrationNumber: String,
       website: String,
+      image: String,
+      sector: String,
       isVerified: {
         type: Boolean,
         default: false,

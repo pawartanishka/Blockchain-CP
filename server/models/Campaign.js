@@ -52,7 +52,7 @@ const CampaignSchema = new mongoose.Schema(
     },
     image: {
       type: String,
-      default: "https://images.unsplash.com/photo-1541252260730-0412e8e2108e?auto=format&fit=crop&w=1200&q=80",
+      default: "https://images.unsplash.com/photo-1538300342682-cf57afb97285?auto=format&fit=crop&w=1200&q=80",
     },
     description: {
       type: String,
