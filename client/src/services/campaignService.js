@@ -63,55 +63,13 @@ export const filterCampaigns = (campaigns, category = 'All', search = '') => {
   });
 };
 
-/**
- * Initial sample donation history for dashboard demonstration
- */
-const DEFAULT_DONATION_HISTORY = [
-  {
-    id: "tx-sep-1001",
-    campaignId: 1,
-    campaignTitle: "Clean Water & Borewell Initiative for Rural Maharashtra",
-    amountEth: "0.25",
-    date: "2026-11-20T14:32:00Z",
-    txHash: "0x89e24fa2b1093c4d5e98a123f4c9a87d0e123456789abcdef0123456789abcde",
-    walletAddress: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e",
-    status: "Confirmed",
-    network: "Sepolia"
-  },
-  {
-    id: "tx-sep-1002",
-    campaignId: 2,
-    campaignTitle: "Digital Classrooms & STEM Labs for Underprivileged Girls",
-    amountEth: "0.50",
-    date: "2026-11-14T09:15:00Z",
-    txHash: "0x12c499ba34fe90d8a7c1b564e9a078b54e3398fbc982314560ea3d12f458129a",
-    walletAddress: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e",
-    status: "Confirmed",
-    network: "Sepolia"
-  },
-  {
-    id: "tx-sep-1003",
-    campaignId: 5,
-    campaignTitle: "Immediate Flood Disaster Relief & Food Security Kits",
-    amountEth: "0.10",
-    date: "2026-11-02T18:45:00Z",
-    txHash: "0x7a30bfe12480998ac213409ef1215409bc321045aa7841bce9870192345610bc",
-    walletAddress: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e",
-    status: "Confirmed",
-    network: "Sepolia"
-  }
-];
-
-export const getDonationHistory = (userWallet = null) => {
+export const getDonationHistory = () => {
   try {
     const stored = localStorage.getItem(LOCAL_DONATIONS_KEY);
     const customDonations = stored ? JSON.parse(stored) : [];
-    const combined = [...customDonations, ...DEFAULT_DONATION_HISTORY];
-    
-    // Sort descending by date
-    return combined.sort((a, b) => new Date(b.date) - new Date(a.date));
+    return customDonations.sort((a, b) => new Date(b.date) - new Date(a.date));
   } catch (e) {
-    return DEFAULT_DONATION_HISTORY;
+    return [];
   }
 };
 

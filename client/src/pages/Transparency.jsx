@@ -46,10 +46,10 @@ const Transparency = () => {
     fetchOverview();
   }, []);
 
-  const totalDonations = data?.totalDonationsEth || '34.500';
-  const totalDisbursed = data?.totalDisbursedEth || '19.000';
+  const totalDonations = data?.totalDonationsEth || '0.0000';
+  const totalDisbursed = data?.totalDisbursedEth || '0.0000';
   // Strict formula: Remaining Funds = Total Donations - Total Disbursed
-  const remainingFunds = data?.remainingFundsEth || (parseFloat(totalDonations) - parseFloat(totalDisbursed)).toFixed(3);
+  const remainingFunds = data?.remainingFundsEth || (parseFloat(totalDonations) - parseFloat(totalDisbursed)).toFixed(4);
   const disbursements = data?.disbursementsLedger || [];
   const donations = data?.donationsLedger || [];
   const campaignBreakdown = data?.campaignWiseBreakdown || [];

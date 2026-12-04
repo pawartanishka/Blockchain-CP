@@ -165,6 +165,35 @@ const AdminDashboard = () => {
     }
   };
 
+  const handleVerifyNgo = async (ngo, isVerified) => {
+    setActionPendingId(ngo._id);
+    setMessage(null);
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/ngos/${ngo._id}/verify`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(authToken ? { Authorization: `Bearer ${authToken}` } : {})
+        },
+        body: JSON.stringify({ isVerified })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setMessage({ type: 'error', text: data.message || 'Failed to update NGO verification status. Make sure you are signed in as Admin.' });
+      } else {
+        setNgos(prev => prev.map(n => (n._id === ngo._id ? data.data : n)));
+        setMessage({
+          type: 'success',
+          text: `${ngo.name} has been ${isVerified ? 'verified' : 'unverified'} successfully!`
+        });
+      }
+    } catch (err) {
+      setMessage({ type: 'error', text: err.message });
+    } finally {
+      setActionPendingId(null);
+    }
+  };
+
   const handleReject = async (grant) => {
     if (!account) {
       await connect();
@@ -410,6 +439,7 @@ const AdminDashboard = () => {
                     <th>Wallet Address</th>
                     <th>Official Website</th>
                     <th>Verification</th>
+                    <th style={{ textAlign: 'right' }}>Admin Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -458,6 +488,28 @@ const AdminDashboard = () => {
                           <span className="badge badge-warning">
                             <span>Pending Verification</span>
                           </span>
+                        )}
+                      </td>
+                      <td style={{ textAlign: 'right' }}>
+                        {ngo.ngoDetails?.isVerified === false ? (
+                          <button
+                            onClick={() => handleVerifyNgo(ngo, true)}
+                            disabled={actionPendingId === ngo._id}
+                            className="btn btn-primary btn-sm"
+                            style={{ padding: '0.35rem 0.75rem' }}
+                          >
+                            <CheckCircle2 size={13} />
+                            <span>{actionPendingId === ngo._id ? 'Verifying...' : 'Verify NGO'}</span>
+                          </button>
+                        ) : (
+                          <button
+                            onClick={() => handleVerifyNgo(ngo, false)}
+                            disabled={actionPendingId === ngo._id}
+                            className="btn btn-outline btn-sm"
+                            style={{ padding: '0.35rem 0.75rem', color: '#b91c1c', borderColor: '#fca5a5' }}
+                          >
+                            <span>Revoke</span>
+                          </button>
                         )}
                       </td>
                     </tr>
